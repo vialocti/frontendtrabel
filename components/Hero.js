@@ -14,15 +14,11 @@ export default function Hero() {
       <div className="pointer-events-none absolute top-10 right-0 h-80 w-80 rounded-full bg-indigo-400/30 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
 
-      <div className="relative mx-auto flex max-w-5xl items-center justify-between px-6">
+      <div className="relative mx-auto flex max-w-5xl items-center px-6">
         <div className="flex items-center gap-2 text-white">
           <Plane className="h-6 w-6 -rotate-45" />
-          <span className="text-lg font-semibold tracking-tight">Trotamundos IA</span>
+          <span className="text-lg font-semibold tracking-tight">Nomado</span>
         </div>
-        <nav className="hidden gap-6 text-sm font-medium text-white/80 sm:flex">
-          <a href="/compare" className="transition hover:text-white">Comparar precios</a>
-          <a href="/search" className="transition hover:text-white">Buscar por preferencias</a>
-        </nav>
       </div>
 
       <div className="relative mx-auto mt-12 max-w-3xl px-6 text-center">

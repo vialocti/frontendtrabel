@@ -138,12 +138,28 @@ function ItineraryContent() {
   const [error, setError]     = useState(null)
   const [activeDay, setActiveDay] = useState(0)
 
+  const checkIn  = params.get('checkIn')  || ''
+  const checkOut = params.get('checkOut') || ''
+  const adults   = Number(params.get('adults')   || 2)
+  const children = Number(params.get('children') || 0)
+  const childAges = params.get('childAges') ? params.get('childAges').split(',').map(Number) : []
+
+  const travelersSummary = [
+    `${adults} adulto${adults !== 1 ? 's' : ''}`,
+    children > 0 ? `${children} niño${children !== 1 ? 's' : ''}` : ''
+  ].filter(Boolean).join(', ')
+
   const tripParams = {
     destination: params.get('destination') || '',
     origin:      params.get('origin')      || 'Buenos Aires, Argentina',
     duration:    params.get('duration')    || '7 días',
     budget:      params.get('budget')      || 'moderado',
-    travelers:   params.get('travelers')   || '2 personas'
+    travelers:   travelersSummary,
+    checkIn,
+    checkOut,
+    adults,
+    children,
+    childAges,
   }
 
   useEffect(() => {
@@ -178,7 +194,10 @@ function ItineraryContent() {
       <div className="bg-blue-600 text-white px-6 py-8">
         <button onClick={() => router.push('/')} className="text-blue-200 text-sm mb-4 hover:text-white transition">← Volver</button>
         <h1 className="text-2xl font-semibold">{data.destination}</h1>
-        <p className="text-blue-200 text-sm mt-1">{data.duration} · {tripParams.travelers} · presupuesto {tripParams.budget}</p>
+        <p className="text-blue-200 text-sm mt-1">
+          {checkIn && checkOut ? `${checkIn} → ${checkOut} · ` : `${data.duration} · `}
+          {tripParams.travelers} · presupuesto {tripParams.budget}
+        </p>
         <p className="text-blue-100 text-sm mt-2">{data.summary}</p>
         <div className="flex gap-3 mt-4 flex-wrap">
           <span className="bg-blue-500 px-3 py-1 rounded-full text-xs">🗣 {data.language}</span>
@@ -267,7 +286,12 @@ function ItineraryContent() {
         )}
 
         <div className="text-center pt-2">
-          <a href="/compare" className="text-sm text-blue-600 hover:underline">📊 Ver comparador de precios →</a>
+          <a
+            href={`/compare?destination=${encodeURIComponent(data.destination)}&origin=${encodeURIComponent(tripParams.origin)}`}
+            className="text-sm text-blue-600 hover:underline"
+          >
+            📊 Ver opciones de gastronomía y transporte local →
+          </a>
         </div>
       </div>
     </div>
